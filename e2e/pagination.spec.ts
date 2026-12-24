@@ -1,0 +1,25 @@
+import { test, expect } from "@playwright/test"
+
+test("browse sales in pages and search across a page boundary", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByText("Total revenue", { exact: true })).toBeVisible()
+  await page.getByTitle("Restaurant", { exact: true }).click()
+  const first = page.waitForResponse((r) => r.url().includes("/api/work?view=Sales&"))
+  await page.locator("nav").getByText("Sales History", { exact: true }).click()
+  const initial = await (await first).json()
+  expect(initial.data.sales).toHaveLength(12)
+  expect(initial.count).toBeGreaterThan(12)
+  expect(initial.data.journal_lines).toBeUndefined()
+  const rows = page.locator(".listing tbody tr")
+  await expect(rows).toHaveCount(12)
+  const name = initial.data.sales[0].name
+  const second = page.waitForResponse((r) => r.url().includes("view=Sales&page=1"))
+  await page.getByRole("button", { name: "Next", exact: true }).click()
+  expect((await (await second).json()).page).toBe(1)
+  await expect(rows.first()).not.toContainText(name)
+  await page.getByPlaceholder("Search records…").fill(name)
+  await expect(rows).toHaveCount(1)
+  await expect(rows.first()).toContainText(name)
+  await rows.first().click()
+  await expect(page.getByRole("dialog").getByText("PDF", { exact: true })).toBeVisible()
+})

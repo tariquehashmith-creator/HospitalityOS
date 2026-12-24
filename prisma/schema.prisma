@@ -1,0 +1,21 @@
+generator client {
+ provider = "prisma-client"
+ output = "../generated/prisma"
+}
+datasource db {
+ provider = "postgresql"
+}
+model Branch {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ business_id String @db.Uuid
+ name String
+ @@unique([business_id,id])
+ @@unique([business_id,name])
+ @@map("branches")
+}
+model Business {
+ id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+ name String
+ created_at DateTime? @default(now()) @db.Timestamptz()
+ @@map("businesses")
+}
