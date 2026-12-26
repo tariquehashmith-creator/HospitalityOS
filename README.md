@@ -46,3 +46,11 @@ Use `npm run dev` for development or `npm run build` followed by `npm start` for
 | `npm start` | Serve a configured production build |
 
 Browser tests default to installed Microsoft Edge. For Chromium run `npx playwright install chromium` and set PLAYWRIGHT_CHANNEL to chromium. Only run browser tests against the disposable sample. See [Deployment](DEPLOYMENT.md), [Security](SECURITY.md), [Architecture](ARCHITECTURE.md), [Database](DATABASE.md), [Roadmap](ROADMAP.md) and [open requirements](TASKS.md).
+
+## Start entering real data
+
+Choose the intended branch and open **Administration → Application Settings → Review reset** as an Owner or Super Admin. Check the counts and the business and branch names. Each group counts database rows, including line items. Finish any open work, export reports you want to keep handy, then tick the acknowledgement, type the displayed phrase exactly and select **Reset branch**. Reopen the review if data changes before confirmation.
+
+All members of this branch start with empty operational records and zero balances. Their logins, roles and activation status carry over, along with business settings. Accounts, departments and expense categories return to defaults. Date locks clear. Set up any rooms, stock, staff, opening balances and recurring expenses that you need. Other branches are unchanged.
+
+The previous branch stays archived in the database. Its members lose access, scheduled expenses pause and uploaded files stay in storage. There is no in-app undo. A reset affects every deployment connected to this database. Use the isolated local test server to rehearse it.

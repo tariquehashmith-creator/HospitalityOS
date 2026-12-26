@@ -5,6 +5,14 @@ import { z } from "zod"
 import { Problem, ensure } from "./store"
 import { query, demoUser, local } from "./database"
 import { createHash } from "node:crypto"
+export function appOrigin() {
+  if (process.env.VERCEL_ENV === "preview") {
+    const host = process.env.VERCEL_URL
+    ensure(host, "Missing preview domain", 503)
+    return "https://" + host
+  }
+  return process.env.NEXT_PUBLIC_APP_URL
+}
 export function origin(req: Request) {
   const url = new URL(req.url)
   if (local)
@@ -17,7 +25,7 @@ export function origin(req: Request) {
   if (req.method === "POST")
     ensure(
       req.headers.get("origin") ===
-        (local ? url.protocol + "//" + req.headers.get("host") : process.env.NEXT_PUBLIC_APP_URL),
+        (local ? url.protocol + "//" + req.headers.get("host") : appOrigin()),
       "Invalid origin",
       403,
     )
@@ -30,7 +38,7 @@ function config() {
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(10),
     })
     .parse({
-      NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+      NEXT_PUBLIC_APP_URL: appOrigin(),
       NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     })

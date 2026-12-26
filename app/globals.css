@@ -1124,3 +1124,17 @@ dd {
     white-space: normal;
   }
 }
+label input.resetCheck {
+  width: 18px;
+  min-height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--green);
+  flex: none;
+}
+.panelButtons .resetConfirm {
+  color: white;
+  background: #ba3131;
+}
+.panelButtons .resetConfirm:enabled:hover {
+  background: #9c2424;
+}

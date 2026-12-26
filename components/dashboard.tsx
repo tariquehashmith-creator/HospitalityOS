@@ -340,12 +340,12 @@ export function Dashboard({
                 "Vendor dues": inr(-balance("Vendor dues")),
                 ...(data.employees
                   ? {
-                      "Salary due": inr(pending("payroll")),
-                      "Employees present":
-                        (data.present.find((r) => r.day === day)?.total || "0") +
-                        " of " +
-                        data.employees[0].headcount,
-                    }
+                    "Salary due": inr(pending("payroll")),
+                    "Employees present":
+                      (data.present.find((r) => r.day === day)?.total || "0") +
+                      " of " +
+                      data.employees[0].headcount,
+                  }
                   : {}),
               }).map(([k, v]) => (
                 <span key={k}>

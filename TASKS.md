@@ -3,6 +3,11 @@ Checked items have a local implementation. Open items include hosted verificatio
 
 ## Local verification and hosted release checks
 
+- [x] Review and reset a single branch with owner confirmation, preserving immutable history
+
+- [x] Validate the generated Vercel preview origin for writes and email redirects
+- [x] Verify the protected Vercel deployment and its live Supabase database connection
+
 - [x] Wider account forms and responsive side panels for adding, editing and inspecting records
 - [x] Same-origin Socket.IO connections with single-use branch authorization
 - [x] Send refresh notifications after committed changes, including batches, uploads and scheduled expenses
@@ -45,7 +50,7 @@ Use the latest stable, mutually compatible versions of:
 - [x] Sonner notifications
 - [x] Vitest
 - [x] Playwright
-- [ ] Vercel Hosting
+- [x] Vercel Hosting (protected preview)
 - [ ] Vercel Cron Jobs
 - [x] GitHub
 

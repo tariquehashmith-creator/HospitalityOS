@@ -4,9 +4,17 @@
 
 Run `npm start` behind a WebSocket-capable reverse proxy on a persistent Node host to use Socket.IO. Forward /socket.io/ upgrades to the same localhost port as Next.js, preserve Origin and use the external HTTPS app origin in NEXT_PUBLIC_APP_URL. Use one Node process for the in-memory tickets and rooms. Multi-instance routing requires a shared grant store and Socket.IO adapter or session affinity plus Supabase branch signals. A standard Next.js deployment that omits server.mjs automatically uses Supabase Realtime and periodic revision checks. No extra credentials are required for the local Socket.IO server.
 
+## Protected Vercel previews
+
+Use a Next.js project with Node 24 and Vercel Authentication for previews. The first deployment of a new project targets Production. Confirm the project already has a deployment before running `vercel deploy --environment preview`. Check the file list with `vercel deploy --dry --environment preview` first.
+
+Configure `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `DATABASE_URL` and `SUPABASE_SECRET_KEY` in Preview. Mark the last two sensitive. Keep `DIRECT_URL` on the migration runner and omit `CRON_SECRET` in Preview. Give preview deployments access only to the intended database. Writes affect that database immediately.
+
+Open the unique deployment URL from the CLI. The server uses the exact HTTPS origin from `VERCEL_URL` for preview requests and email redirects. Keep Vercel system variables enabled. Add that origin to the Supabase Auth redirect allowlist for invitations and password resets. Review it after each redeploy. Verify a signed-out browser is prompted for Vercel authentication before it can reach the app or its API.
+
 ## Environment checklist
 
-The local origin is http://localhost:3001. Use the exact hosted HTTPS origin in each deployed environment. Include the matching invite and recovery destinations in Supabase Auth. Never upload .env, temporary probe files or database snapshots.
+The local origin is http://localhost:3001. For production set NEXT_PUBLIC_APP_URL to the exact hosted HTTPS origin without a trailing slash. Include the matching invite and recovery destinations in Supabase Auth. Never upload .env, temporary probe files or database snapshots.
 
 Run `npm run check-env` to validate configuration, then `npm run check-hosted` to inspect the selected project without writing data. A REVIEW line produces a nonzero exit. Public sign-up is incompatible with the intended invitation-only rollout. Review policies on other buckets separately if the Storage policy check flags them. The script does not verify backup retention, message delivery, or end-to-end authorization for every role.
 

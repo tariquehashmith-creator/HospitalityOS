@@ -1,6 +1,6 @@
 import { notifyChange } from "../../../lib/live"
 import { z } from "zod"
-import { supabase, origin, failure, json, rate } from "../../../lib/auth"
+import { appOrigin, supabase, origin, failure, json, rate } from "../../../lib/auth"
 import { ensure } from "../../../lib/store"
 import { local } from "../../../lib/database"
 export async function POST(req: Request) {
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     }
     const email = z.email().parse(f.email)
     if (action === "forgot") {
-      await auth.resetPasswordForEmail(email, { redirectTo: process.env.NEXT_PUBLIC_APP_URL })
+      await auth.resetPasswordForEmail(email, { redirectTo: appOrigin() })
       return json({ message: "If registered, check your inbox for a recovery link." })
     }
     ensure(

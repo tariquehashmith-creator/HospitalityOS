@@ -91,3 +91,20 @@ it("uses the configured redirect and a generic password recovery response", asyn
   expect(await sent.json()).toEqual(await unknown.json())
   expect(auth.resetPasswordForEmail).toHaveBeenCalledWith(email, { redirectTo: app })
 })
+it("uses the exact protected preview domain for writes and redirects", async () => {
+  vi.stubEnv("VERCEL_ENV", "preview")
+  vi.stubEnv("VERCEL_URL", "hospitality-os-test.vercel.app")
+  const preview = "https://hospitality-os-test.vercel.app"
+  const email = "staff@example.com"
+  const request = (origin: string) => {
+    const body = new URLSearchParams({ action: "forgot", email })
+    return POST(new Request(preview + "/api/auth", { method: "POST", headers: { origin }, body }))
+  }
+  expect((await request(app)).status).toBe(403)
+  expect((await request(preview + ".example.com")).status).toBe(403)
+  expect(env.query).not.toHaveBeenCalled()
+  expect((await request(preview)).status).toBe(200)
+  expect(auth.resetPasswordForEmail).toHaveBeenCalledWith(email, { redirectTo: preview })
+  vi.stubEnv("VERCEL_URL", undefined)
+  expect((await request(app)).status).toBe(503)
+})

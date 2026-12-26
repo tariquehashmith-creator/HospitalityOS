@@ -1,5 +1,15 @@
 # Development history
 
+## Branch reset · 26 December 2026
+
+Owners and Super Admins can review branch counts under Application Settings and confirm a fresh start. A transaction archives the old branch, pauses its recurring expenses and creates a clean branch under the original name. It preserves business settings, memberships and role assignments. Separate audit entries link the branches. The server checks permissions and the preview revision while holding the branch lock. Stale submissions require another review.
+
+## Vercel preview configuration · 25 December 2026
+
+Preview authentication uses the unique Vercel deployment domain. The origin check rejects other sites and fails closed when the domain is missing. Local and production deployments keep the configured app URL. The upload exclusions cover local data, generated clients, secrets and test artifacts.
+
+The protected preview built successfully in Sydney. The initial empty static deployment has no production alias. Signed-out requests to the app and API redirected to Vercel authentication. The preview served the app, required an application session for workspace access, rejected a foreign origin and reached request validation after a database rate-limit query. No business records were changed. A full user login and email flows remain unverified on the preview. Lint, type checking, the build, 25 tests and 9 isolated browser tests passed locally.
+
 ## Live workspace and side panels · 24 December 2026
 
 Sign-in and recovery forms now fit a 560-pixel desktop card. Entry, edit, detail, search and quick-add panels open at the right edge and fill small screens. Save and Cancel stay visible while form fields scroll. The panel keeps unsaved inputs when a lookup list refreshes.

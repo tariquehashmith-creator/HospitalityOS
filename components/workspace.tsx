@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { subscribeWorkspace } from "./live"
+import { BranchReset } from "./branch-reset"
 import { SidePanel } from "./side-panel"
 import { Toaster, toast } from "sonner"
 import {
@@ -764,6 +765,16 @@ function Shell() {
                 {current.role} · {current.branch}
               </p>
               <div className="actions">{profile}</div>
+              {["Owner", "Super Admin"].includes(current.role) && can("manage") && can("settings") && (
+                <BranchReset
+                  key={branch}
+                  branch={branch}
+                  business={current.business}
+                  name={current.branch}
+                  dark={dark}
+                  done={done}
+                />
+              )}
             </section>
           ) : (
             <div aria-busy={busy} className={busy ? "pointer-events-none opacity-60" : ""}>

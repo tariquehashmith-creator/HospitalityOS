@@ -1,6 +1,6 @@
 import { notifyChange, socketEnabled } from "../../../lib/live"
 import { z } from "zod"
-import { admin, identity, json, failure, supabase } from "../../../lib/auth"
+import { appOrigin, admin, identity, json, failure, supabase } from "../../../lib/auth"
 import { transaction, local, query } from "../../../lib/database"
 import { allow, ensure, scope, resources, type Table, type Row } from "../../../lib/store"
 import { workspace } from "../../../lib/workspace"
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
           const d = clean("users", values)
           ensure(d.role !== "Super Admin" || db.m.role === "Super Admin", "Cannot assign this role", 403)
           const invite = await admin().auth.admin.inviteUserByEmail(d.email, {
-            redirectTo: process.env.NEXT_PUBLIC_APP_URL,
+            redirectTo: appOrigin(),
           })
           ensure(invite.data.user, "Could not send invite. Check the address and Auth configuration.")
           const uid = invite.data.user.id
